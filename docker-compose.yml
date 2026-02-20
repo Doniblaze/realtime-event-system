@@ -1,0 +1,18 @@
+services:
+  server:
+    build: .
+    ports:
+      - "8080:8080"
+    command:
+      - /bin/server
+      - -addr=:8080
+      - -rate-limit=50
+      - -rate-burst=100
+
+  producer:
+    build: .
+    depends_on:
+      - server
+    entrypoint: /bin/producer
+    profiles:
+      - demo
